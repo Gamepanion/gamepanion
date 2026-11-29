@@ -2,10 +2,9 @@
 // /api/v1: an OAuth access token bound to /api/v1. The cookie never counts on either, a token never counts on the pages, and a token for
 // one of the two never counts on the other. Each names a Better Auth user, who must still exist.
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
-import { requestToResourceInput, verifyAccessTokenRequest } from "better-auth/oauth2";
-import { connected } from "sesamcp/mcp";
+import { apiTokenClaims, connected } from "sesamcp/mcp";
 import type { Player } from "../types";
-import { apiResource, issuer, jwksUrl } from "../urls";
+import { jwksUrl, siteUrl } from "../urls";
 import { auth } from "./auth";
 import { signInMethods } from "./methods";
 
@@ -32,17 +31,10 @@ export async function emailOf(id: string): Promise<string | null> {
  * audience is /api/v1, for a user who still exists and a client they still allow. Null for anything else, an /mcp token included.
  */
 export async function playerFromApiToken(req: Request): Promise<Player | null> {
-  try {
-    const claims = await verifyAccessTokenRequest(requestToResourceInput(req), {
-      verifyOptions: { issuer: issuer(), audience: apiResource() },
-      jwksUrl: jwksUrl(),
-    });
-    if (typeof claims.sub !== "string" || typeof claims.azp !== "string") return null;
-    // Withdrawing the client's consent ends its tokens at once, as at /mcp (Sesamcp checks it there).
-    return (await connected(await auth(), claims.sub, claims.azp, claims.iat)) ? await playerById(claims.sub) : null;
-  } catch {
-    return null;
-  }
+  const a = await auth();
+  const t = await apiTokenClaims(req, a, { baseUrl: siteUrl(), jwksUrl: jwksUrl() });
+  // Withdrawing the client's consent ends its tokens at once, as at /mcp (Sesamcp checks it there).
+  return t && (await connected(a, t.person, t.clientId, t.issuedAt)) ? playerById(t.person) : null;
 }
 
 /** Everything under /api/auth, and the protected-resource metadata of /mcp: Better Auth answers. */
