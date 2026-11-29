@@ -46,13 +46,13 @@ export const homePath = () => "/";
 export const todoPath = (playthroughId: string, id: string) => `${tabPath(playthroughId, "todos")}#todo-${id}`;
 
 /**
- * A path written into a tool's `next` text (#82), marked so absoluteUrls can make it absolute like every `url`: the domain hands out paths,
+ * A path written into a tool's `guidance` text (#82), marked so absoluteUrls can make it absolute like every `url`: the domain hands out paths,
  * never the public address.
  */
 export const inText = (path: string) => `<${path}>`;
 const IN_TEXT = /<(\/[^<>\s]*)>/g;
 
-/** A copy of `body` with every `url` that is a path prefixed with `base`, and every path marked in a `next` text (inText) too. */
+/** A copy of `body` with every `url` that is a path prefixed with `base`, and every path marked in a `guidance` text (inText) too. */
 export function absoluteUrls<T>(base: string, body: T): T {
   const walk = (x: unknown): unknown => {
     if (Array.isArray(x)) return x.map(walk);
@@ -62,7 +62,7 @@ export function absoluteUrls<T>(base: string, body: T): T {
         k,
         k === "url" && typeof val === "string" && val.startsWith("/")
           ? base + val
-          : k === "next" && Array.isArray(val)
+          : k === "guidance" && Array.isArray(val)
             ? val.map((t) => (typeof t === "string" ? t.replace(IN_TEXT, (_, path: string) => base + path) : t))
             : walk(val),
       ]),

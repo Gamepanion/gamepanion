@@ -69,7 +69,7 @@ test("record by id into a frozen game is refused", async () => {
   vi.stubEnv("GAMEPANION_PAYMENT_PROVIDER", "fake");
   await expect(file(s.a, { playthroughId: hk.playthrough.id })).rejects.toBeInstanceOf(SubscriptionRequiredError);
   const brief = await toolByName("briefing")!.run(s.a, { playthroughId: hk.playthrough.id });
-  expect((brief.next as string[]).join("\n")).toMatch(/This game is frozen/);
+  expect((brief.guidance as string[]).join("\n")).toMatch(/This game is frozen/);
 });
 
 test("correct still edits and removes rows in a frozen game", async () => {

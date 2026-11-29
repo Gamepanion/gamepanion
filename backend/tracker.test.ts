@@ -23,7 +23,7 @@ const session = (extra: Record<string, unknown>) => ({
   transcript: "Third try at him, no luck.",
   ...extra,
 });
-const next = (out: Record<string, unknown>) => (out.next as string[]).join("\n");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join("\n");
 
 const boss = {
   kind: "boss" as const,

@@ -83,7 +83,7 @@ test("open_threads shows hints only when asked, and says so in next", async () =
   const hint = await run("hint");
   expect(JSON.stringify(hint)).toContain(HINT);
   expect(JSON.stringify(hint)).not.toContain(FULL);
-  expect((hint.next as string[]).join(" ")).toMatch(/asked for hints/);
+  expect((hint.guidance as string[]).join(" ")).toMatch(/asked for hints/);
   expect(JSON.stringify(await run("full"))).toContain(FULL);
 });
 

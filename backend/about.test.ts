@@ -9,7 +9,7 @@ import { toolByName } from "./tools";
 
 const dir = mkdtempSync(join(tmpdir(), "gamepanion-about-"));
 const run = (args: unknown) => toolByName("about")!.run({ id: "p" }, args);
-const next = (out: Record<string, unknown>) => (out.next as string[]).join(" ");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join(" ");
 afterEach(() => vi.unstubAllEnvs());
 
 test("terms come as the operator wrote them, in the player's language, with the page's link", async () => {

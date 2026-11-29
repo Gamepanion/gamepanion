@@ -19,7 +19,7 @@ beforeEach(async () => {
 });
 
 const base = { summary: "Looked things up.", transcript: "Found a forum post about the weight class." };
-const next = (out: Record<string, unknown>) => (out.next as string[]).join("\n");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join("\n");
 const trustOf = async (url: string) => (await getPlaythrough(s.a, s.liesOfP)).game.references.find((x) => x.url === url)?.trust;
 
 test("a low reference filed through record reads back as low through briefing", async () => {

@@ -11,7 +11,7 @@ import { toolByName } from "./tools";
 const SECRET = "fake-secret";
 let s: Seed;
 const run = (p: { id: string }, args: unknown) => toolByName("subscription")!.run(p, args);
-const next = (out: Record<string, unknown>) => (out.next as string[]).join(" ");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join(" ");
 
 beforeEach(async () => {
   s = await seed();

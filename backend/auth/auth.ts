@@ -1,13 +1,10 @@
 // Sign-in: Better Auth, set up as ADR 0004 says, with its tables in their own file, ${DATA_DIR}/auth.sqlite, so a backup of the log holds
-// no sessions, tokens or passkeys. Players sign in with an email code (and the mail's link), a passkey or an OpenID Connect provider; MCP clients through OAuth (@better-auth/mcp,
-// with Client ID Metadata Documents from @better-auth/cimd), with access tokens bound to /mcp; scripts likewise, with tokens bound to
+// no sessions, tokens or passkeys. Players sign in with an email code (and the mail's link), a passkey or an OpenID Connect provider; MCP clients through
+// Sesamcp's OAuth server (ADR 0029), with access tokens bound to /mcp; scripts likewise, with tokens bound to
 // /api/v1. Where the setup differs from Better Auth's
 // defaults, and why, is in ADR 0004 and ADR 0006.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { join } from "node:path";
-import { cimd } from "@better-auth/cimd";
-import { fetchClientMetadataResource } from "@better-auth/cimd/node";
-import { mcp } from "@better-auth/mcp";
 import { passkey } from "@better-auth/passkey";
 import { defineRequestState } from "@better-auth/core/context";
 import { betterAuth } from "better-auth";
@@ -15,21 +12,18 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { getMigrations } from "better-auth/db/migration";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { genericOAuth } from "better-auth/plugins/generic-oauth";
-import { jwt } from "better-auth/plugins/jwt";
 import { magicLink } from "better-auth/plugins/magic-link";
+import { DISABLED_PATHS, oauthPlugins } from "sesamcp/mcp";
 import { config, mayJoin } from "../config";
 import { openSqlite } from "../db/connect";
 import { logger } from "../log";
 import { cancelSubscriptions, deletePlayerLog } from "../players";
 import { secret } from "../secret";
 import { processState } from "../state";
-import { AUTH_PATH, apiResource, mcpResource, safeNext } from "../urls";
+import { AUTH_PATH, safeNext } from "../urls";
 import { sendCode } from "./mail";
 
 const log = logger("auth");
-
-/** Seconds an MCP access token lives: a JWT can't be revoked before it expires, so it is short; the client refreshes it. */
-export const ACCESS_TOKEN_SECONDS = 600;
 
 /** Seconds the code that confirms deleting an account works. */
 export const DELETE_CODE_SECONDS = 3600;
@@ -77,6 +71,7 @@ function options(database: Awaited<ReturnType<typeof openSqlite>>) {
     basePath: AUTH_PATH,
     secret: authSecret(),
     database,
+    disabledPaths: DISABLED_PATHS,
     // Nothing turns telemetry on (V7): no `telemetry` option and no BETTER_AUTH_TELEMETRY.
     emailAndPassword: { enabled: false },
     // Deleting the account (#106) is on the account page only, never over MCP. Where codes can be mailed, a code (and a link) to the
@@ -129,24 +124,8 @@ function options(database: Awaited<ReturnType<typeof openSqlite>>) {
       },
     },
     plugins: [
-      // Signs the access tokens; /mcp checks them against /api/auth/jwks.
-      jwt(),
-      mcp({
-        loginPage: "/login",
-        consentPage: "/consent",
-        resource: mcpResource(),
-        // The REST API is a second resource. A client is linked to /mcp when it registers; a script asks to be linked to /api/v1 too
-        // (`resources` in its registration), then asks for a token with resource=${PUBLIC_URL}/api/v1 and gets one bound to it alone.
-        resources: [apiResource()],
-        clientRegistrationAllowedResources: [apiResource()],
-        accessTokenExpiresIn: ACCESS_TOKEN_SECONDS,
-        // Tokens only ever stand for a player: no client_credentials grant, whose tokens name no user.
-        grantTypes: ["authorization_code", "refresh_token"],
-        // claude.ai registers itself (RFC 7591), ADR 0004; clients with a metadata document use cimd() below.
-        allowDynamicClientRegistration: true,
-        allowUnauthenticatedClientRegistration: true,
-      }),
-      cimd({ fetchClientMetadataResource, metadataProfile: "mcp-2026-07-28" }),
+      // The OAuth server MCP clients (and scripts, for /api/v1) sign in through, from Sesamcp (ADR 0029).
+      ...oauthPlugins({ baseUrl: publicUrl, pages: { signIn: "/login", consent: "/consent" } }),
       // Codes and links are stored hashed: auth.sqlite holds no usable code or link.
       emailOTP({
         storeOTP: "hashed",

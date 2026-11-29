@@ -111,7 +111,7 @@ test("a new playthrough with carryFrom takes the open to-dos, unlinked; done, dr
   const carried = await todosOf(s.a, ng.playthrough.id);
   expect(carried.map((t) => [t.text, t.status, t.about])).toEqual([["Come back with the key", "open", null]]);
   const out = await toolByName("record")!.run(s.a, { ...session, game: "Lies of P", label: "NG++", carryFrom: s.liesOfP });
-  expect((out.next as string[]).join("\n")).toMatch(/1 open to-do\b/);
+  expect((out.guidance as string[]).join("\n")).toMatch(/1 open to-do\b/);
 });
 
 test("a to-do needs words, and points only at what is in the playthrough", async () => {

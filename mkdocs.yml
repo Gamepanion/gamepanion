@@ -100,6 +100,7 @@ nav:
           - Creem's official packages: adr/0026-creems-official-packages.md
           - Pictures in the chat: adr/0027-pictures-in-the-chat.md
           - Tool results carry what the question needs: adr/0028-short-tool-results.md
+          - The MCP endpoint comes from Sesamcp: adr/0029-the-mcp-endpoint-from-sesamcp.md
 
 theme:
   name: material

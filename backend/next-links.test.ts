@@ -16,7 +16,7 @@ beforeEach(async () => {
 
 // What an MCP client gets: the result made absolute as mcp.ts does it.
 const run = async (name: string, p: { id: string }, args: unknown) => absoluteUrls(BASE, await toolByName(name)!.run(p, args));
-const next = (out: Record<string, unknown>) => (out.next as string[]).join("\n");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join("\n");
 
 test("record links the session it filed", async () => {
   const out = await run("record", s.a, { playthroughId: s.liesOfP, summary: "Ran.", transcript: "Ran around." });

@@ -134,7 +134,7 @@
                       "text"
                     ]
                   },
-                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's next say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
+                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's guidance say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
                 },
                 "location": {
                   "description": "Where it started",
@@ -493,7 +493,7 @@
                       "text"
                     ]
                   },
-                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's next say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
+                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's guidance say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
                 },
                 "equipped": {
                   "type": "boolean"
@@ -803,7 +803,7 @@
                       "text"
                     ]
                   },
-                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's next say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
+                  "description": "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's guidance say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped"
                 }
               },
               "required": [
@@ -1277,7 +1277,7 @@
               "null"
             ]
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -1301,7 +1301,7 @@
           "carried",
           "todos",
           "carriedTodos",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -3054,7 +3054,7 @@
             },
             "description": "The tags in use in this playthrough, most used first: reuse them when you file tags"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -3073,7 +3073,7 @@
           "equipped",
           "others",
           "tags",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -3655,7 +3655,7 @@
             },
             "description": "Open to-dos you proposed that the player hasn't taken yet"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -3669,7 +3669,7 @@
           "quests",
           "todos",
           "suggestedTodos",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -4849,7 +4849,7 @@
             },
             "description": "When the name matched nothing exactly and several entries could be meant: ask the player which one, then call again with its name"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -4866,7 +4866,7 @@
           "build",
           "equipped",
           "candidates",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -5980,7 +5980,7 @@
             },
             "description": "When the name matched nothing exactly and several entries could be meant: ask the player which one, then call again with its name"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -5997,7 +5997,7 @@
           "build",
           "equipped",
           "candidates",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -6638,7 +6638,7 @@
               "additionalProperties": false
             }
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -6648,7 +6648,7 @@
         },
         "required": [
           "changes",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -6676,7 +6676,7 @@
             "type": "boolean",
             "description": "Whether this instance stores players' keys"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -6687,7 +6687,7 @@
         "required": [
           "url",
           "keyStorage",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -7572,7 +7572,7 @@
             },
             "description": "Open quests the player hasn't touched in the last 3 sessions: their own words, no spoilers"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -7586,7 +7586,7 @@
           "hidden",
           "hiddenItems",
           "leftBehind",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -7610,7 +7610,7 @@
             "type": "string",
             "description": "The download, for the browser the player is signed in with"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -7620,7 +7620,7 @@
         },
         "required": [
           "url",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -7797,7 +7797,7 @@
             },
             "description": "For pricing: the plans sold, as the payment provider holds them; empty where nothing is sold"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -7812,7 +7812,7 @@
           "own",
           "packages",
           "plans",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -7859,7 +7859,7 @@
             "type": "string",
             "description": "A new issue on Gamepanion's GitHub, filled in, for a player with an account there"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -7870,7 +7870,7 @@
         "required": [
           "url",
           "github",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }
@@ -7992,7 +7992,7 @@
             },
             "description": "What is sold, as the payment provider holds it"
           },
-          "next": {
+          "guidance": {
             "type": "array",
             "items": {
               "type": "string"
@@ -8009,7 +8009,7 @@
           "renews",
           "url",
           "plans",
-          "next"
+          "guidance"
         ],
         "additionalProperties": false
       }

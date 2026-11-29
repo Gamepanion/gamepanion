@@ -102,7 +102,7 @@ test("POST /sessions files a session (201) and /corrections fixes it; bad input 
   );
   expect(filed.status).toBe(201);
   expect(filed.body.quests).toEqual([expect.objectContaining({ id: s.antonia, status: "done" })]);
-  expect(filed.body).not.toHaveProperty("next");
+  expect(filed.body).not.toHaveProperty("guidance");
   const fixed = await json(await call(s.a, "POST", "corrections", { changes: [{ what: "quest", id: s.antonia, status: "open" }] }));
   expect(fixed.body.changes[0]).toEqual(expect.objectContaining({ what: "quest", changed: ["status"] }));
   expect((await json(await call(s.a, "POST", "sessions", "not json"))).body.code).toBe("invalid_request");

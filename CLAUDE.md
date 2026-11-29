@@ -28,7 +28,7 @@ Gamepanion: a spoiler-free companion for the games you play (quest log, build, i
 
 - What Gamepanion stands for is `docs/values.md`: changes are judged against it, and a review names the point it touches ("this breaks V1").
 - Follows Marceltov/engineering-conventions; the rules here win where they differ.
-- AI-native: MCP is the main interface. Every feature works over MCP first (tools, their descriptions, what `next` says); the REST API and the web UI follow.
+- AI-native: MCP is the main interface. Every feature works over MCP first (tools, their descriptions, what `guidance` says); the REST API and the web UI follow.
 - No spoilers: every read goes through `seen()`; nothing the player hasn't found is shown unless they asked for it. A briefing never asks.
 - Code, identifiers, API, tool names/descriptions, logs and docs are English. The UI is English and German: every UI string is in `components/copy/en.ts` and `de.ts` (a string missing from one fails the typecheck), the sign-in mail's in `backend/auth/copy.ts`. German docs pages sit next to the English ones.
 - Accessible: keyboard reachable with visible focus, no meaning in colour alone (the register's tabs use the Okabe-Ito colours and their names), a name for every control without text (the flags are named by their language), reduced motion respected.

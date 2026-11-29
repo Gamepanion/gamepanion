@@ -521,3 +521,13 @@ test("a player deletes their account with the code mailed to them (#106): the lo
   expect(fakeCancelled).toContain("sub_gone");
   vi.stubEnv("GAMEPANION_PAYMENT_PROVIDER", "");
 });
+
+test("withdrawing a client's consent ends its tokens at once, on /mcp and on the API", async () => {
+  const mcp = { authorization: `Bearer ${(await tokenFor(`${base}/mcp`)).access}` };
+  const api = { authorization: `Bearer ${(await tokenFor(`${base}/api/v1`)).access}` };
+  expect((await rpc("tools/list", {}, mcp)).status).toBe(200);
+  expect((await fetch(`${base}/api/v1/playthroughs`, { headers: api })).status).toBe(200);
+  await (await (await auth()).$context).adapter.deleteMany({ model: "oauthConsent", where: [] });
+  expect((await rpc("tools/list", {}, mcp)).status).toBe(401);
+  expect((await fetch(`${base}/api/v1/playthroughs`, { headers: api })).status).toBe(401);
+});

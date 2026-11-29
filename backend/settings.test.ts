@@ -13,7 +13,7 @@ beforeEach(async () => {
 });
 
 const run = (name: string, args: unknown) => toolByName(name)!.run(s.a, args) as Promise<Record<string, unknown>>;
-const next = (out: Record<string, unknown>) => (out.next as string[]).join("\n");
+const next = (out: Record<string, unknown>) => (out.guidance as string[]).join("\n");
 const set = (settings: { background?: "none" | "light" | "useful" | "everything"; spoilers?: "none" | "hint" | "full" }) =>
   correct(s.a, [{ what: "playthrough", id: s.liesOfP, ...settings }]);
 

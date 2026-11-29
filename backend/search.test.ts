@@ -41,7 +41,7 @@ test("two plausible matches come back as candidates with a next that asks, never
   const out = await toolByName("item")!.run(s.a, { playthroughId: s.liesOfP, name: "blade" });
   expect(out.items).toEqual([]);
   expect(names(out.candidates as { name: string }[]).sort()).toEqual(["Frozen Greatsword", "Wintry Rapier"]);
-  expect((out.next as string[]).join("\n")).toMatch(/several could be meant: .*Ask the player which one/);
+  expect((out.guidance as string[]).join("\n")).toMatch(/several could be meant: .*Ask the player which one/);
   await expect(
     record(s.a, { playthroughId: s.liesOfP, summary: "x", transcript: "x", goals: [{ kind: "item", item: "blade", text: "Upgrade it" }] }),
   ).rejects.toBeInstanceOf(AmbiguousError);
@@ -59,7 +59,7 @@ test("exact names behave as before: an exact match wins, and a new name in recor
   const before = (await itemsOf(s.a, s.liesOfP)).length;
   const r = await toolByName("record")!.run(s.a, { playthroughId: s.liesOfP, summary: "x", transcript: "x", codex: [{ kind: "boss", name: "Puppet King" }] });
   expect((r.codex as { created: boolean }[])[0].created).toBe(true);
-  expect((r.next as string[]).join("\n")).toMatch(/Similar names already there: Puppet King could be King of Puppets/);
+  expect((r.guidance as string[]).join("\n")).toMatch(/Similar names already there: Puppet King could be King of Puppets/);
   expect((await itemsOf(s.a, s.liesOfP)).length).toBe(before);
 });
 

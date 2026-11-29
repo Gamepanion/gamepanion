@@ -3,6 +3,7 @@
 // one of the two never counts on the other. Each names a Better Auth user, who must still exist.
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { requestToResourceInput, verifyAccessTokenRequest } from "better-auth/oauth2";
+import { connected } from "sesamcp/mcp";
 import type { Player } from "../types";
 import { apiResource, issuer, jwksUrl } from "../urls";
 import { auth } from "./auth";
@@ -28,7 +29,7 @@ export async function emailOf(id: string): Promise<string | null> {
 
 /**
  * The player an /api/v1 request's access token stands for: a JWT from this instance (signature, issuer, expiry, DPoP when bound) whose
- * audience is /api/v1, for a user who still exists. Null for anything else, an /mcp token included.
+ * audience is /api/v1, for a user who still exists and a client they still allow. Null for anything else, an /mcp token included.
  */
 export async function playerFromApiToken(req: Request): Promise<Player | null> {
   try {
@@ -36,7 +37,9 @@ export async function playerFromApiToken(req: Request): Promise<Player | null> {
       verifyOptions: { issuer: issuer(), audience: apiResource() },
       jwksUrl: jwksUrl(),
     });
-    return typeof claims.sub === "string" ? await playerById(claims.sub) : null;
+    if (typeof claims.sub !== "string" || typeof claims.azp !== "string") return null;
+    // Withdrawing the client's consent ends its tokens at once, as at /mcp (Sesamcp checks it there).
+    return (await connected(await auth(), claims.sub, claims.azp, claims.iat)) ? await playerById(claims.sub) : null;
   } catch {
     return null;
   }

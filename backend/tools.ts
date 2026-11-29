@@ -1,6 +1,6 @@
 // The tools Claude gets, in one table; mcp.ts offers them to a connected client. Each runs as the player it is given, over the same
 // domain functions the pages use, so who sees what and how much it gives away is decided in the domain (spoilers.ts), never by Claude.
-// Results carry paths; mcp.ts makes them absolute. Every result also carries `next`: what Claude should do now, worked out here from
+// Results carry paths; mcp.ts makes them absolute. Every result also carries `guidance`: what Claude should do now, worked out here from
 // what the domain returned. It is built only from those results, which came through the gate, so it can't name what the player hasn't
 // found or another player's log.
 import * as z from "zod";
@@ -62,11 +62,13 @@ export type Tool = {
   name: string;
   description: string;
   input: z.ZodObject;
+  /** What a result holds, `guidance` left out (Sesamcp adds it) and with it. */
+  body: z.ZodObject;
   output: z.ZodObject;
   annotations: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean };
   /** Checks `args` against `input` (a mismatch is an InvalidInputError, a refusal the caller reports), runs as `p`, and returns the
-   * result as `output` declares it, `next` included: fields the schema doesn't name are dropped. */
-  run(p: Player, args: unknown): Promise<Record<string, unknown>>;
+   * result as `output` declares it, `guidance` included: fields the schema doesn't name are dropped. */
+  run(p: Player, args: unknown): Promise<Record<string, unknown> & { guidance: string[] }>;
 };
 
 const Next = z
@@ -74,7 +76,7 @@ const Next = z
   .describe("What to do now, worked out from what this call did: follow it before you answer the player. Empty when there is nothing to do");
 type Next = string[];
 
-const ok = <S extends z.ZodType>(_schema: S, body: z.input<S>, next: Next = []) => ({ ...(body as object), next }) as z.input<S> & { next: Next };
+const ok = <S extends z.ZodType>(_schema: S, body: z.input<S>, guidance: Next = []) => ({ ...(body as object), guidance }) as z.input<S> & { guidance: Next };
 
 function check<S extends z.ZodType>(schema: S, value: unknown): z.output<S> {
   const r = schema.safeParse(value);
@@ -88,17 +90,18 @@ function tool<I extends z.ZodObject, O extends z.ZodObject>(t: {
   input: I;
   output: O;
   annotations: Tool["annotations"];
-  handler: (p: Player, args: z.output<I>) => Promise<z.input<O> & { next: Next }>;
+  handler: (p: Player, args: z.output<I>) => Promise<z.input<O> & { guidance: Next }>;
 }): Tool {
-  const output = t.output.extend({ next: Next });
+  const output = t.output.extend({ guidance: Next });
   return {
     name: t.name,
     description: t.description,
     input: t.input,
+    body: t.output,
     output,
     annotations: t.annotations,
     async run(p, args) {
-      return output.parse(await t.handler(p, check(t.input, args))) as Record<string, unknown>;
+      return output.parse(await t.handler(p, check(t.input, args))) as Record<string, unknown> & { guidance: string[] };
     },
   };
 }
@@ -783,7 +786,7 @@ function correctNext(cs: Corrected[], changes: { what: string; background?: stri
   // Raising background doesn't fill in what was filed before on its own (ADR 0016): Claude offers it.
   if (changes.some((c) => c.what === "playthrough" && c.background && c.background !== "none"))
     next.push(
-      "The player's background setting is up: from now on, add background after each session as record's next says. Offer once to add it for what is already filed too; only on a yes look things up for its items, codex entries and quests, and file them with correct (addBackground).",
+      "The player's background setting is up: from now on, add background after each session as record's guidance says. Offer once to add it for what is already filed too; only on a yes look things up for its items, codex entries and quests, and file them with correct (addBackground).",
     );
   if (cs.some((c) => c.removed && !c.mergedInto))
     next.push("A removal can't be undone. If one was a mistake, tell the player at once and file it again with record from what they say.");

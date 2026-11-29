@@ -38,7 +38,7 @@ test("the export tool returns only the link to the download, never the log", asy
   const out = await toolByName("export")!.run(s.a, {});
   expect(out.url).toBe("/account/export");
   expect(JSON.stringify(out)).not.toContain(A_FIRST);
-  expect((out.next as string[]).join(" ")).toMatch(/\/account\/export/);
+  expect((out.guidance as string[]).join(" ")).toMatch(/\/account\/export/);
 });
 
 test("the download needs a session", async () => {

@@ -17,7 +17,7 @@ beforeEach(async () => {
 });
 
 const session = { playthroughId: "", summary: "Planned the build.", transcript: "Vigor straight to 20, then Technique." };
-const plan = (out: Record<string, unknown>) => (out.next as string[]).join("\n");
+const plan = (out: Record<string, unknown>) => (out.guidance as string[]).join("\n");
 
 test("the build's targets are stat goals of the player's, and the plan's targets come from them", async () => {
   const b = await buildOf(s.a, s.liesOfP);

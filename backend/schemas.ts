@@ -50,7 +50,7 @@ export const BackgroundLines = z
   )
   .max(20)
   .describe(
-    "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's next say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped",
+    "Background you add on your own, as deep as the playthrough's background setting asks (briefing and record's guidance say it): each line with its own spoiler level. Added to the lines it has; a line it has already is skipped",
   );
 export const Day = z.string().regex(DAY, "a day as YYYY-MM-DD");
 
