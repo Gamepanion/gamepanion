@@ -71,6 +71,7 @@ nav:
       - How it works: internals/how-it-works.md
       - Development: internals/development.md
       - Brand: internals/brand.md
+      - Design system: internals/design-system.md
       - Decisions:
           - AI-first game tracker with a built-in MCP: adr/0001-ai-first-game-tracker-with-built-in-mcp.md
           - On-demand lookups, no crawling (superseded): adr/0002-on-demand-lookups-not-crawling.md

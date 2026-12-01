@@ -38,3 +38,8 @@ AGENTS.md
 # mkdocs build output
 /site/
 docs_hooks/__pycache__/
+
+# Design and browser tools' working files; a design that lasts is written in docs/.
+.open-design/
+Open Design/
+.playwright-mcp/

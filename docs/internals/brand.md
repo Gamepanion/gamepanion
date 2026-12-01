@@ -66,4 +66,4 @@ Dark first; the light theme follows the system setting.
 
 ## Where the tokens live
 
-`app/globals.css` holds the app's tokens once #68 ports the look into the app. The design system the look was made with, `.open-design/design-systems/visual-identity-for-gamepanion-a-companion-for-t/` (`DESIGN.md`, `tokens.css`), is what new designs start from.
+`app/globals.css` holds the app's tokens once #68 ports the look into the app. The design system the look was made with, [Design system](design-system.md) with its [tokens](design-tokens.css), is what new designs start from.
