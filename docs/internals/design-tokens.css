@@ -1,14 +1,14 @@
 :root {
-  --bg: #0C0B10;
-  --surface: #17151F;
-  --fg: #F2F0F7;
-  --muted: #A49FB4;
-  --border: #2E2A3A;
-  --accent: #A77BFF;
-  --accent-on: #12082A;
-  --accent-hover: #BC9BFF;
-  --success: #009E73;
-  --danger: #D55E00;
+  --bg: #0c0b10;
+  --surface: #17151f;
+  --fg: #f2f0f7;
+  --muted: #a49fb4;
+  --border: #2e2a3a;
+  --accent: #a77bff;
+  --accent-on: #12082a;
+  --accent-hover: #bc9bff;
+  --success: #009e73;
+  --danger: #d55e00;
   --font-display: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
@@ -35,5 +35,5 @@
   --container-gutter-desktop: 32px;
   --container-gutter-tablet: 24px;
   --container-gutter-phone: 16px;
-  --signal: #C6F432;
+  --signal: #c6f432;
 }
