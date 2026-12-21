@@ -34,7 +34,7 @@
     "@modelcontextprotocol/server": "2.4.0",
     "better-auth": "1.7.29",
     "better-sqlite3": "^13.2.0",
-    "creem": "^1.13.0",
+    "creem": "^2.3.0",
     "kysely": "^0.29.9",
     "lucide-react": "^1.88.0",
     "next": "16.5.0",
